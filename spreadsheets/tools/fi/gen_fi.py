@@ -15,6 +15,7 @@ V = {n: f"{SET}!$R${4 + i}" for i, n in enumerate(NAMES)}
 L = {n: f"R{4 + i}" for i, n in enumerate(NAMES)}
 NA, NS, NT, NW, NQ, NY, NC = 14, 20, 5, 5, 8, 70, 30
 F0 = 6
+NP = 24
 YZ = F0 + NY
 M = "$#,##0"
 yr = lambda c: f"{YR}!${c}${F0}:${c}${YZ}"
@@ -242,13 +243,17 @@ def dash_tab(data):
         r = 27 + k
         f += [cell(f"G{r}", lab), cell(f"H{r}", f"={V[n]}", M), cell(f"I{r}", f"=ROUND({V[n]}/12,2)", M)]
     y = 32
-    return {"name": DASH_T, "columns": [], "hide_gridlines": True, "tab_color": EMBER, "grid_rows": y + 20, "grid_cols": 19, "column_widths": {"A": 2.5, "B": 22, "C": 17, "D": 17, "E": 20, "F": 16, "G": 26, "H": 17, "I": 15, "J": 2.5, "R": 10, "S": 3}, "hidden_columns": ["R", "S"],
+    put(f, 17, "TUV", ["Age", "Balance", "FIRE number"])
+    for i in range(NP + 1):                 # evenly spaced points from now to the last planned age, for the chart
+        r = 18 + i
+        f += [cell(f"S{40 + i}", f"=ROUND(({V['END']}-{V['AGE']})*{i}/{NP},0)"), cell(f"T{r}", f"={V['AGE']}+S{40 + i}", "0"), cell(f"U{r}", f"=N(INDEX({yr('G')},S{40 + i}+1))", M), cell(f"V{r}", f"={V['FIRE']}", M)]
+    return {"name": DASH_T, "columns": [], "hide_gridlines": True, "tab_color": EMBER, "grid_rows": 40 + NP + 1, "grid_cols": 22, "column_widths": {"A": 2.5, "B": 22, "C": 17, "D": 17, "E": 20, "F": 16, "G": 26, "H": 17, "I": 15, "J": 2.5, "R": 10, "S": 3, "T": 5, "U": 5, "V": 5}, "hidden_columns": list("RSTUV"),
             "section_bars": [title("B2:I2", "MY ROAD TO FIRE"), sub("B16:E16", "MILESTONES"), sub("G16:I16", "FIRE TYPES", "left", AMBER_L), sub("B25:E25", "QUICK WINS", "left", TEAL_L), sub("G25:I25", "MY NUMBERS"), sub(f"B{y}:I{y}", "MY INVESTMENTS OVER TIME", "left", AMBER_L)], "kpi_cards": ks, "formulas": f,
             "conditional_formats": [cf("B14:I14", 'LEFT($B$14,7)="Careful"', WARN), cf("B14:I14", 'OR(LEFT($B$14,4)="Keep",LEFT($B$14,6)="You\'ve",LEFT($B$14,4)="Your")', GOOD), cf("B14:I14", '$B$14<>""', AMBER_L), eq("D18:D22", "Reached", GOOD), cf("E27:E30", 'RIGHT($E27,6)="sooner"', GOOD), cf("E27:E30", 'RIGHT($E27,5)="later"', AMBER_L)],
             "fills": [{"range": "B17:E17", "color": COAL}, {"range": "G17:I17", "color": EMBER}, {"range": "B26:E26", "color": TEAL}, {"range": "G26:I26", "color": COAL}] + [{"range": x, "color": CALC} for x in ("B18:E22", "G18:I22", "B27:E30", "G27:I30")],
             "borders": [card_border(k) for k in ks] + [{"range": x, "color": BORDER} for x in ("B17:E22", "G17:I22", "G26:I30")] + [{"range": "B26:E30", "color": BORDER, "inner_vertical": False}],
             "text_styles": [note("B3", 11), bold("B13", 12, EMBER), bold("B14", 11)] + [head(x) for x in ("B17:E17", "G17:I17", "B26:E26", "G26:I26")] + [bold(x, 10) for x in ("B18:B22", "G18:G22", "B27:B30", "G27:G30")] + [{"range": x, "align": "center"} for x in ("C18:E22", "H18:I22", "D27:E30", "H27:I30")] + [bold("C18:C22", 10, EMBER, "center"), bold("H18:H22", 10, EMBER, "center")],
-            "charts": [{"type": "line", "anchor": f"B{y + 1}", "data": f"{YR_T}!G5:H{YZ}", "categories": f"{YR_T}!C{F0}:C{YZ}", "width": 28.5, "height": 8.5, "colors": [EMBER, AMBER]}]}
+            "charts": [{"type": "line", "anchor": f"B{y + 1}", "data": f"{DASH_T}!U17:V{18 + NP}", "categories": f"{DASH_T}!T18:T{18 + NP}", "plot_hidden": True, "width": 28.5, "height": 8.5, "colors": [EMBER, AMBER]}]}
 
 
 def build_spec(data=None):

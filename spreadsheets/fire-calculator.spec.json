@@ -245,8 +245,8 @@
    "columns": [],
    "hide_gridlines": true,
    "tab_color": "C9502A",
-   "grid_rows": 52,
-   "grid_cols": 19,
+   "grid_rows": 65,
+   "grid_cols": 22,
    "column_widths": {
     "A": 2.5,
     "B": 22,
@@ -259,11 +259,17 @@
     "I": 15,
     "J": 2.5,
     "R": 10,
-    "S": 3
+    "S": 3,
+    "T": 5,
+    "U": 5,
+    "V": 5
    },
    "hidden_columns": [
     "R",
-    "S"
+    "S",
+    "T",
+    "U",
+    "V"
    ],
    "section_bars": [
     {
@@ -794,6 +800,493 @@
      "cell": "I30",
      "formula": "=ROUND('Setup'!$R$14/12,2)",
      "number_format": "$#,##0"
+    },
+    {
+     "cell": "T17",
+     "formula": "Age"
+    },
+    {
+     "cell": "U17",
+     "formula": "Balance"
+    },
+    {
+     "cell": "V17",
+     "formula": "FIRE number"
+    },
+    {
+     "cell": "S40",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*0/24,0)"
+    },
+    {
+     "cell": "T18",
+     "formula": "='Setup'!$R$6+S40",
+     "number_format": "0"
+    },
+    {
+     "cell": "U18",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S40+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V18",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S41",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*1/24,0)"
+    },
+    {
+     "cell": "T19",
+     "formula": "='Setup'!$R$6+S41",
+     "number_format": "0"
+    },
+    {
+     "cell": "U19",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S41+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V19",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S42",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*2/24,0)"
+    },
+    {
+     "cell": "T20",
+     "formula": "='Setup'!$R$6+S42",
+     "number_format": "0"
+    },
+    {
+     "cell": "U20",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S42+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V20",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S43",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*3/24,0)"
+    },
+    {
+     "cell": "T21",
+     "formula": "='Setup'!$R$6+S43",
+     "number_format": "0"
+    },
+    {
+     "cell": "U21",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S43+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V21",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S44",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*4/24,0)"
+    },
+    {
+     "cell": "T22",
+     "formula": "='Setup'!$R$6+S44",
+     "number_format": "0"
+    },
+    {
+     "cell": "U22",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S44+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V22",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S45",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*5/24,0)"
+    },
+    {
+     "cell": "T23",
+     "formula": "='Setup'!$R$6+S45",
+     "number_format": "0"
+    },
+    {
+     "cell": "U23",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S45+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V23",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S46",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*6/24,0)"
+    },
+    {
+     "cell": "T24",
+     "formula": "='Setup'!$R$6+S46",
+     "number_format": "0"
+    },
+    {
+     "cell": "U24",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S46+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V24",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S47",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*7/24,0)"
+    },
+    {
+     "cell": "T25",
+     "formula": "='Setup'!$R$6+S47",
+     "number_format": "0"
+    },
+    {
+     "cell": "U25",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S47+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V25",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S48",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*8/24,0)"
+    },
+    {
+     "cell": "T26",
+     "formula": "='Setup'!$R$6+S48",
+     "number_format": "0"
+    },
+    {
+     "cell": "U26",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S48+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V26",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S49",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*9/24,0)"
+    },
+    {
+     "cell": "T27",
+     "formula": "='Setup'!$R$6+S49",
+     "number_format": "0"
+    },
+    {
+     "cell": "U27",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S49+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V27",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S50",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*10/24,0)"
+    },
+    {
+     "cell": "T28",
+     "formula": "='Setup'!$R$6+S50",
+     "number_format": "0"
+    },
+    {
+     "cell": "U28",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S50+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V28",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S51",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*11/24,0)"
+    },
+    {
+     "cell": "T29",
+     "formula": "='Setup'!$R$6+S51",
+     "number_format": "0"
+    },
+    {
+     "cell": "U29",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S51+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V29",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S52",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*12/24,0)"
+    },
+    {
+     "cell": "T30",
+     "formula": "='Setup'!$R$6+S52",
+     "number_format": "0"
+    },
+    {
+     "cell": "U30",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S52+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V30",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S53",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*13/24,0)"
+    },
+    {
+     "cell": "T31",
+     "formula": "='Setup'!$R$6+S53",
+     "number_format": "0"
+    },
+    {
+     "cell": "U31",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S53+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V31",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S54",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*14/24,0)"
+    },
+    {
+     "cell": "T32",
+     "formula": "='Setup'!$R$6+S54",
+     "number_format": "0"
+    },
+    {
+     "cell": "U32",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S54+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V32",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S55",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*15/24,0)"
+    },
+    {
+     "cell": "T33",
+     "formula": "='Setup'!$R$6+S55",
+     "number_format": "0"
+    },
+    {
+     "cell": "U33",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S55+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V33",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S56",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*16/24,0)"
+    },
+    {
+     "cell": "T34",
+     "formula": "='Setup'!$R$6+S56",
+     "number_format": "0"
+    },
+    {
+     "cell": "U34",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S56+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V34",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S57",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*17/24,0)"
+    },
+    {
+     "cell": "T35",
+     "formula": "='Setup'!$R$6+S57",
+     "number_format": "0"
+    },
+    {
+     "cell": "U35",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S57+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V35",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S58",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*18/24,0)"
+    },
+    {
+     "cell": "T36",
+     "formula": "='Setup'!$R$6+S58",
+     "number_format": "0"
+    },
+    {
+     "cell": "U36",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S58+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V36",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S59",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*19/24,0)"
+    },
+    {
+     "cell": "T37",
+     "formula": "='Setup'!$R$6+S59",
+     "number_format": "0"
+    },
+    {
+     "cell": "U37",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S59+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V37",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S60",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*20/24,0)"
+    },
+    {
+     "cell": "T38",
+     "formula": "='Setup'!$R$6+S60",
+     "number_format": "0"
+    },
+    {
+     "cell": "U38",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S60+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V38",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S61",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*21/24,0)"
+    },
+    {
+     "cell": "T39",
+     "formula": "='Setup'!$R$6+S61",
+     "number_format": "0"
+    },
+    {
+     "cell": "U39",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S61+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V39",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S62",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*22/24,0)"
+    },
+    {
+     "cell": "T40",
+     "formula": "='Setup'!$R$6+S62",
+     "number_format": "0"
+    },
+    {
+     "cell": "U40",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S62+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V40",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S63",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*23/24,0)"
+    },
+    {
+     "cell": "T41",
+     "formula": "='Setup'!$R$6+S63",
+     "number_format": "0"
+    },
+    {
+     "cell": "U41",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S63+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V41",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "S64",
+     "formula": "=ROUND(('Setup'!$R$13-'Setup'!$R$6)*24/24,0)"
+    },
+    {
+     "cell": "T42",
+     "formula": "='Setup'!$R$6+S64",
+     "number_format": "0"
+    },
+    {
+     "cell": "U42",
+     "formula": "=N(INDEX('Year by Year'!$G$6:$G$76,S64+1))",
+     "number_format": "$#,##0"
+    },
+    {
+     "cell": "V42",
+     "formula": "='Setup'!$R$22",
+     "number_format": "$#,##0"
     }
    ],
    "conditional_formats": [
@@ -1049,8 +1542,9 @@
     {
      "type": "line",
      "anchor": "B33",
-     "data": "Year by Year!G5:H76",
-     "categories": "Year by Year!C6:C76",
+     "data": "Dashboard!U17:V42",
+     "categories": "Dashboard!T18:T42",
+     "plot_hidden": true,
      "width": 28.5,
      "height": 8.5,
      "colors": [

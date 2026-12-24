@@ -162,6 +162,9 @@ def model(data):
             D(f"{c}{r}", v)
         for c, v in zip("GHI", types[k]):
             D(f"{c}{r}", v)
+    for i in range(25):
+        n = math.floor((end - age) * i / 24 + .5 + 1e-9)
+        D(f"S{40 + i}", n), D(f"T{18 + i}", age + n), D(f"U{18 + i}", e[(YR, f"G{6 + n}")]), D(f"V{18 + i}", FIRE)
     for k in range(4):
         D(f"B{27 + k}", trim(data["wi"][k][0])), D(f"D{27 + k}", e[(WI, f"I{7 + k}")]), D(f"E{27 + k}", e[(WI, f"L{7 + k}")])
     for k, v in enumerate([now, after, S, pen]):
