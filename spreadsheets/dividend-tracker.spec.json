@@ -4389,7 +4389,7 @@
     {
      "range": "D6:D35",
      "type": "list_range",
-     "source": "='Income'!$H$23:$H$34",
+     "source": "'Income'!$H$23:$H$34",
      "strict": false
     },
     {
@@ -11024,7 +11024,7 @@
     {
      "range": "C6:C405",
      "type": "list_range",
-     "source": "='Holdings'!$B$6:$B$35",
+     "source": "'Holdings'!$B$6:$B$35",
      "strict": false
     },
     {

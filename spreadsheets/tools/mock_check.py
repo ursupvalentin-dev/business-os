@@ -60,6 +60,13 @@ for t in s["tabs"]:
             R, C = grid[q or t["name"]]
             if max(int(r1), int(r2 or 0)) > R or max(num(c1), num(c2)) > C:
                 bad.append((t["name"], f["cell"], f"points outside the grid: {q} {c1}{r1}"))
+for r in m["requests"]:                 # Google rejects the whole build if a dropdown source isn't exactly ='Tab'!$A$1:$A$9
+    c = r.get("setDataValidation", {}).get("rule", {}).get("condition", {})
+    if c.get("type") == "ONE_OF_RANGE":
+        v = c["values"][0]["userEnteredValue"]
+        z = re.fullmatch(r"='?([^'!=]+)'?!\$?[A-Z]+\$?\d+:\$?[A-Z]+\$?\d+", v)
+        if not z or z.group(1) not in names:
+            bad.append(("dropdown", v, "bad source range"))
 print("requests", len(m["requests"]), "value ranges", len(m["values"]), "problems", len(bad))
 for b in bad[:15]:
     print("   ", b)
