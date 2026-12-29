@@ -187,7 +187,7 @@ def ev_tab(data):
         yk, mk = f"MAX(0,YEAR({V['TD']})-YEAR(S{r}))", f"MAX(0,12*(YEAR({V['TD']})-YEAR(S{r}))+MONTH({V['TD']})-MONTH(S{r}))"
         f += [cell(f"S{r}", f'=IF(AND({okd(f"B{r}")},TRIM(D{r}&"")<>""),INT(B{r}),0)'), cell(f"T{r}", f'=IF({z}="y",1,IF({z}="m",2,IF({z}="w",3,0)))'), cell(f"U{r}", f"=IF(ISNUMBER(C{r}),IF(AND(C{r}>0,C{r}<1),ROUND(C{r}*1440,0),0),0)"), cell(f"V{r}", f"=IF(S{r}=0,0,DAY(S{r}))"), cell(f"W{r}", f"=IF(S{r}=0,0,MONTH(S{r}))"), cell(f"Y{r}", f"=U{r}*1000+{k + 1}"),
               cell(f"X{r}", f'=IF(S{r}=0,"",IF(S{r}>={V["TD"]},S{r},IF(T{r}=1,IF({nx(12, yk)}>={V["TD"]},{nx(12, yk)},{nx(12, yk + "+1")}),IF(T{r}=2,IF({nx(1, mk)}>={V["TD"]},{nx(1, mk)},{nx(1, mk + "+1")}),IF(T{r}=3,{V["TD"]}+MOD(S{r}-{V["TD"]},7),"")))))'),
-              cell(f"Z{r}", f'=IF(X{r}="","",X{r}*10000000+Y{r})'), cell(f"H{r}", f"=X{r}", DATE_FMT), cell(f"I{r}", f'=IF(S{r}=0,"",IF(X{r}="","Past",IF(X{r}={V["TD"]},"Today",IF(X{r}={V["TD"]}+1,"Tomorrow","In "&(X{r}-{V["TD"]})&" days"))))')]
+              cell(f"Z{r}", f'=IF(X{r}="","",X{r}*10000000+Y{r})', "0"), cell(f"H{r}", f"=X{r}", DATE_FMT), cell(f"I{r}", f'=IF(S{r}=0,"",IF(X{r}="","Past",IF(X{r}={V["TD"]},"Today",IF(X{r}={V["TD"]}+1,"Tomorrow","In "&(X{r}-{V["TD"]})&" days"))))')]
     s = f"I{F0}:I{EZ}"
     hid = list("STUVWXYZ")
     return {"name": EV_T, "columns": [], "hide_gridlines": True, "tab_color": SAGE, "grid_rows": EZ + 1, "grid_cols": 26, "freeze": f"A{F0}", "column_widths": dict({"A": 2.5, "B": 16, "C": 12, "D": 32, "E": 14, "F": 13, "G": 32, "H": 15, "I": 14, "J": 2.5}, **{c: 3 for c in hid}), "hidden_columns": hid, "section_bars": [title("B2:I2", "EVENTS")], "formulas": f,

@@ -203,6 +203,25 @@ function conditionalRequest(cf, sheetId, index = 0) {
   };
 }
 
+// ---------- progress and retries ----------
+let unfinished = null;   // the half-built file, while there is one
+const say = (msg) => console.log("  " + msg);
+
+// Tries a request again when Google is busy or the connection drops. `repeatable` is false for requests that would
+// add things twice (charts, color rules): those are only retried when Google says it refused them.
+async function send(label, fn, repeatable = true) {
+  const waits = process.env.SHEETSMITH_FAST_RETRY ? [1, 1, 1, 1] : [3000, 8000, 20000, 40000];
+  for (let i = 0; ; i++) {
+    try { return await fn(); } catch (e) {
+      const status = Number((e.response && e.response.status) || e.status || e.code) || 0;
+      const dropped = !e.response && /ECONN|ETIMEDOUT|EAI_AGAIN|ENOTFOUND|EPIPE|socket|network|timeout|aborted|premature/i.test(`${e.code} ${e.message}`);
+      if (i >= waits.length || !(status === 429 || (repeatable && (status >= 500 || dropped)))) throw e;
+      say(`Google is busy (${label}). Trying again in ${Math.ceil(waits[i] / 1000)} seconds...`);
+      await new Promise((r) => setTimeout(r, waits[i]));
+    }
+  }
+}
+
 // ---------- main ----------
 async function main() {
   const specPath = process.argv[2];
@@ -212,11 +231,14 @@ async function main() {
   const sheets = google.sheets({ version: "v4", auth: loadAuth() });
 
   const title = (spec.filename || "Dashboard").replace(/\.xlsx$/i, "");
-  const created = await sheets.spreadsheets.create({
+  console.log(`\nBuilding "${title}" in your Google Drive. This can take a few minutes.`);
+  console.log("Keep this window open until it says DONE.\n");
+  const created = await send("new file", () => sheets.spreadsheets.create({
     requestBody: {
       // Spec formulas use en_US syntax (comma separators). Without an explicit locale the sheet takes the
       // account's, and in comma-decimal locales every formula with a comma becomes #ERROR!.
-      properties: { title, locale: spec.locale || "en_US" },
+      // The name changes to the real one at the very end, so a half-built file is easy to spot.
+      properties: { title: `${title} (UNFINISHED)`, locale: spec.locale || "en_US" },
       sheets: spec.tabs.map((t) => ({
         properties: {
           title: t.name.slice(0, 99),
@@ -225,8 +247,9 @@ async function main() {
         },
       })),
     },
-  });
+  }), false);
   const ssId = created.data.spreadsheetId;
+  unfinished = `${title} (UNFINISHED)`;
   const idByTitle = {};
   for (const s of created.data.sheets) idByTitle[s.properties.title] = s.properties.sheetId;
 
@@ -263,10 +286,11 @@ async function main() {
   }
   // sent in chunks so a large workbook stays under the API's request-size limit
   for (let i = 0; i < valueData.length; i += 2000) {
-    await sheets.spreadsheets.values.batchUpdate({
+    await send("cells", () => sheets.spreadsheets.values.batchUpdate({
       spreadsheetId: ssId,
       requestBody: { valueInputOption: "USER_ENTERED", data: valueData.slice(i, i + 2000) },
-    });
+    }));
+    say(`Filling in cells: ${Math.min(100, Math.round((100 * (i + 2000)) / valueData.length))}%`);
   }
 
   // ---- formatting / structure pass ----
@@ -422,23 +446,25 @@ async function main() {
   }
 
   for (let i = 0; i < reqs.length; i += 1500) {
-    await sheets.spreadsheets.batchUpdate({ spreadsheetId: ssId, requestBody: { requests: reqs.slice(i, i + 1500) } });
+    await send("colors and charts", () => sheets.spreadsheets.batchUpdate({ spreadsheetId: ssId, requestBody: { requests: reqs.slice(i, i + 1500) } }), false);
+    say(`Adding colors and charts: ${Math.min(100, Math.round((100 * (i + 1500)) / reqs.length))}%`);
   }
   // A non-English workbook is built in en_US (so the formulas parse), then switched to its own locale: formulas
   // stay valid, and numbers, dates and currency show the local way (for example fr_FR: 1 234,56 €).
-  if (spec.display_locale) {
-    await sheets.spreadsheets.batchUpdate({ spreadsheetId: ssId, requestBody: { requests: [
-      { updateSpreadsheetProperties: { properties: { locale: spec.display_locale }, fields: "locale" } }] } });
-  }
+  const props = { title, ...(spec.display_locale ? { locale: spec.display_locale } : {}) };
+  await send("name", () => sheets.spreadsheets.batchUpdate({ spreadsheetId: ssId, requestBody: { requests: [
+    { updateSpreadsheetProperties: { properties: props, fields: Object.keys(props).join(",") } }] } }));
+  unfinished = null;
 
   const url = `https://docs.google.com/spreadsheets/d/${ssId}/edit`;
-  console.log("Built ✓  " + title);
+  console.log("\nDONE: " + title);
   console.log(url);
   console.error(`  ${spec.tabs.length} tab(s), ${reqs.length} formatting request(s)`);
 }
 
 main().catch((e) => {
   const msg = (e.errors && e.errors[0] && e.errors[0].message) || e.message || String(e);
-  console.error("Sheets build failed: " + msg);
+  console.error("\nSheets build failed: " + msg);
+  if (unfinished) console.error(`Delete "${unfinished}" from your Google Drive, then run the same command again.`);
   process.exit(1);
 });
