@@ -48,7 +48,7 @@ def default_data():
                 c = cur[n]
                 log.append(((d.year, d.month, d.day), n, c[0], 3, c[1], None))
                 t, st = info[n][3], info[n][4] or 5
-                if (w * 3 + j + off) % 4 != 3:
+                if (w + j + off) % 2:
                     if c[0] is None:
                         c[1] += (w + j) % 2
                     elif c[1] >= t:
@@ -61,14 +61,14 @@ def default_data():
     for w in range(12):
         for off, a, m, x, ef in ((2, "Run", 24 + w // 2, 2.1 + .1 * w, 3), (5, "Bike" if w % 3 else "Walk", 40 if w % 3 else 50, 9.5 + .2 * w if w % 3 else 2.8, 2), (6, "Yoga", 30, None, 1)):
             d = d0 + dt.timedelta(7 * w + off)
-            if d <= dt.date(2027, 6, 15) and not (off == 6 and w % 2) and not (w == 5 and off == 2):
+            if d <= dt.date(2027, 6, 15) and not (off == 6 and w % 3) and not (off == 5 and w % 2) and not (w == 5 and off == 2):
                 car.append(((d.year, d.month, d.day), a, m, round(x, 1) if x else None, ef, None))
     body = []
     for i in range(12):
         d = d0 + dt.timedelta(7 * i)
         big = i % 4 == 0 or i == 11
         body.append(((d.year, d.month, d.day), round(172 - .7 * i + (.6 if i % 3 == 1 else 0), 1), round(.27 - .0018 * i, 3) if big else None, round(34 - .14 * i, 1) if big else None, round(38 - .02 * i, 1) if big else None, round(40 - .1 * i, 1) if big else None, round(12.5 + .04 * i, 1) if big else None, round(23 - .03 * i, 1) if big else None))
-    return {"name": "Jordan", "today": (2027, 6, 15), "unit": "lb", "mon": "Monday", "days": 4, "card": 90, "goalw": 160, "step": 5, "msets": 6, "week": ["Upper A", "Lower A", None, "Upper B", "Lower B", None, None], "works": ["Upper A", "Lower A", "Upper B", "Lower B", None, None],
+    return {"name": "Jordan", "today": (2027, 6, 15), "unit": "lb", "mon": "Monday", "days": 5, "card": 60, "goalw": 160, "step": 5, "msets": 6, "week": ["Upper A", "Lower A", None, "Upper B", "Lower B", None, None], "works": ["Upper A", "Lower A", "Upper B", "Lower B", None, None],
             "mus": ["Chest", "Back", "Shoulders", "Biceps", "Triceps", "Quads", "Hamstrings", "Glutes", "Calves", "Core"], "plan": [(w, n, "2 min" if n in ("Bench press", "Squat", "Deadlift", "Romanian deadlift", "Overhead press") else "1 min", None) for w, l in (("Upper A", A), ("Lower A", B), ("Upper B", CC), ("Lower B", D)) for n in l] + [(None,) * 4] * (NP - 20),
             "ex": exs + [(None,) * 5] * (NX - len(exs)), "log": log + [(None,) * 6] * (NL - len(log)), "car": car + [(None,) * 6] * (NC - len(car)), "acts": ["Run", "Walk", "Bike", "Swim", "Row", "Yoga", None, None], "pick": "Bench press", "body": body + [(None,) * 8] * (NB - 12), "year": None}
 
@@ -199,7 +199,7 @@ def cd_tab(data):
             "conditional_formats": [bad_date(f"B{F0}:B{CZ}"), bad_input(f"D{F0}:F{CZ}"), cf(f"D{F0}:D{CZ}", f'AND($C{F0}<>"",$D{F0}="")', WARN)], "fills": [{"range": "B5:H5", "color": CHAR}, {"range": f"H{F0}:H{CZ}", "color": CALC}, {"range": "J5:O5", "color": VIO}, {"range": f"K{F0}:O{z - 1}", "color": CALC}, {"range": f"J{z}:O{z}", "color": LIME_L}], "borders": [{"range": f"B5:H{CZ}", "color": BORDER}, {"range": f"J5:O{z}", "color": BORDER}],
             "validations": [{"range": f"C{F0}:C{CZ}", "type": "list_range", "source": f"{CD}!$J${F0}:$J${z - 1}", "strict": False}, {"range": f"F{F0}:F{CZ}", "type": "list", "values": list("12345"), "strict": False}], "number_formats": [{"range": f"B{F0}:B{CZ}", "format": DATE_FMT}],
             "text_styles": [note("B3", 10), head("B5:H5"), head("J5:O5"), {"range": f"B{F0}:B{CZ}", "align": "center"}, bold(f"C{F0}:C{CZ}", 10), {"range": f"D{F0}:F{CZ}", "align": "center"}, bold(f"H{F0}:H{CZ}", 10, VIO, "center"), bold(f"J{F0}:J{z}", 10), {"range": f"K{F0}:O{z}", "align": "center"}],
-            "charts": [{"type": "bar", "anchor": f"J{z + 2}", "data": f"{CD_T}!L5:L{z - 1}", "categories": f"{CD_T}!J{F0}:J{z - 1}", "width": 14, "height": 7.5, "colors": [VIO], "legend": False}]}
+            "charts": [{"type": "bar", "anchor": f"J{z + 2}", "data": f"{CD_T}!L5:L{z - 1}", "categories": f"{CD_T}!J{F0}:J{z - 1}", "width": 13, "height": 7.5, "colors": [VIO], "legend": False}]}
 
 
 def nth(mask, keyr, k):
@@ -236,12 +236,12 @@ def pr_tab(data):
     z = PW + NK - 1
     hid = list("STUV")
     return {"name": PR_T, "columns": [], "hide_gridlines": True, "tab_color": VIO, "grid_rows": z + 2, "grid_cols": 24, "column_widths": dict({"A": 2.5, "B": 20, "C": 24, "D": 15, "E": 13, "F": 17, "G": 12, "H": 15, "I": 3, "J": 16, "K": 16, "L": 16, "M": 16, "N": 2.5}, **{c: 3 for c in hid}), "hidden_columns": hid,
-            "section_bars": [title("B2:M2", "PROGRESS"), sub(f"B{PM - 2}:H{PM - 2}", "MUSCLE BALANCE", "left", LIME_L), sub(f"B{PW - 2}:H{PW - 2}", "WEEK BY WEEK", "left", VIO_L), sub("J5:M5", "MY LAST 12 TIMES", "left", VIO_L), sub(f"J{PM - 2}:M{PM - 2}", "SETS THIS WEEK", "left", LIME_L), sub(f"J{PW - 2}:M{PW - 2}", "TRAINING DAYS A WEEK", "left", VIO_L)], "formulas": f,
+            "section_bars": [title("B2:M2", "PROGRESS"), sub(f"B{PM - 2}:H{PM - 2}", "MUSCLE BALANCE", "left", LIME_L), sub(f"B{PW - 2}:H{PW - 2}", "WEEK BY WEEK", "left", VIO_L), sub("J5:M5", "MY LAST 12 TIMES", "left", VIO_L), sub(f"J{PM - 2}:M{PM - 2}", "SETS THIS WEEK", "left", LIME_L), sub(f"J{PW - 2}:M{PW - 2}", "TRAINING DAYS, LAST 12 WEEKS", "left", VIO_L)], "formulas": f,
             "conditional_formats": [cf("C4", "AND($C$4<>\"\",$T$4=0)", WARN), eq("H7:H18", "New best", VIO_L), eq(f"H{PM}:H{PM + NM - 1}", "Goal reached", GOOD), eq(f"H{PW}:H{z}", TICK, GOOD), cf(f"B{z}:G{z}", "TRUE", LIME_L)],
             "fills": [{"range": "B6:H6", "color": VIO}, {"range": "B7:H18", "color": CALC}, {"range": f"B{PM - 1}:H{PM - 1}", "color": CHAR}, {"range": f"B{PM}:H{PM + NM - 1}", "color": CALC}, {"range": f"B{PW - 1}:H{PW - 1}", "color": VIO}, {"range": f"B{PW}:H{z}", "color": CALC}, {"range": "F4", "color": VIO_L}, {"range": "H4", "color": LIME_L}],
             "borders": [{"range": x, "color": BORDER} for x in ("C4", "F4", "H4", "B6:H18", f"B{PW - 1}:H{z}")] + [{"range": f"B{PM - 1}:H{PM + NM - 1}", "color": BORDER, "inner_vertical": False}], "validations": [{"range": "C4", "type": "list_range", "source": EXS, "strict": False}],
             "text_styles": [bold("B4", 10), bold("C4", 12, VIO, "center"), bold("E4", 10, None, "right"), bold("F4", 11, None, "center"), bold("G4", 10, None, "right"), bold("H4", 11, None, "center"), head("B6:H6"), {"range": "B7:G18", "align": "center"}, bold("H7:H18", 10, VIO, "center"), head(f"B{PM - 1}:H{PM - 1}"), bold(f"B{PM}:B{PM + NM - 1}", 10), {"range": f"C{PM}:E{PM + NM - 1}", "align": "center"}, bold(f"F{PM}:F{PM + NM - 1}", 10, VIO), bold(f"H{PM}:H{PM + NM - 1}", 10, None, "center"), head(f"B{PW - 1}:H{PW - 1}"), {"range": f"B{PW}:G{z}", "align": "center"}, bold(f"H{PW}:H{z}", 12, None, "center")],
-            "charts": [{"type": "line", "anchor": "J6", "data": f"{PR_T}!V6:V18", "categories": f"{PR_T}!U7:U18", "width": 13.5, "height": 7, "colors": [VIO], "legend": False, "plot_hidden": True}, {"type": "barh", "anchor": f"J{PM - 1}", "data": f"{PR_T}!C{PM - 1}:C{PM + NM - 1}", "categories": f"{PR_T}!B{PM}:B{PM + NM - 1}", "width": 13.5, "height": 6.4, "colors": [LIME], "legend": False}, {"type": "bar", "anchor": f"J{PW - 1}", "data": f"{PR_T}!C{PW - 1}:C{z}", "categories": f"{PR_T}!T{PW}:T{z}", "width": 13.5, "height": 7.5, "colors": [VIO], "legend": False, "plot_hidden": True}]}
+            "charts": [{"type": "line", "anchor": "J6", "data": f"{PR_T}!V6:V18", "categories": f"{PR_T}!U7:U18", "width": 12, "height": 7, "colors": [VIO], "legend": False, "plot_hidden": True}, {"type": "barh", "anchor": f"J{PM - 1}", "data": f"{PR_T}!C{PM - 1}:C{PM + NM - 1}", "categories": f"{PR_T}!B{PM}:B{PM + NM - 1}", "width": 12, "height": 6.4, "colors": [LIME], "legend": False}, {"type": "bar", "anchor": f"J{PW - 1}", "data": f"{DASH_T}!T16:T28", "categories": f"{DASH_T}!U17:U28", "width": 12, "height": 7.5, "colors": [VIO], "legend": False, "plot_hidden": True}]}
 
 
 BM = ["Weight", "Body fat", "Waist", "Chest", "Hips", "Arms", "Thighs"]
@@ -275,7 +275,7 @@ def bo_tab(data):
             "conditional_formats": [bad_date(f"B{F0}:B{BZ}"), bad_input(f"C{F0}:I{BZ}"), cf(f"B{F0}:B{BZ}", f'AND($B{F0}="",COUNT($C{F0}:$I{F0})>0)', WARN)], "fills": [{"range": "B5:I5", "color": CHAR}, {"range": "K5:N5", "color": VIO}, {"range": f"K{F0}:N{F0 + 6}", "color": CALC}, {"range": f"K{z}:N{z + 1}", "color": LIME_L}], "borders": [{"range": f"B5:I{BZ}", "color": BORDER}, {"range": f"K5:N{F0 + 6}", "color": BORDER}, {"range": f"K{z}:N{z + 1}", "color": BORDER, "inner_vertical": False}],
             "number_formats": [{"range": f"B{F0}:B{BZ}", "format": DATE_FMT}, {"range": f"C{F0}:C{BZ}", "format": "0.0"}, {"range": f"D{F0}:D{BZ}", "format": "0.0%"}, {"range": f"E{F0}:I{BZ}", "format": "0.0"}],
             "text_styles": [note("B3", 10), head("B5:I5"), head("K5:N5"), {"range": f"B{F0}:I{BZ}", "align": "center"}, bold(f"C{F0}:C{BZ}", 10, VIO, "center"), bold(f"K{F0}:K{z + 1}", 10), {"range": f"L{F0}:M{F0 + 6}", "align": "center"}, bold(f"N{F0}:N{F0 + 6}", 10, None, "center"), bold(f"M{z}", 11, None, "center"), bold(f"L{z + 1}", 10, VIO)],
-            "charts": [{"type": "line", "anchor": f"K{z + 4}", "data": f"{BO_T}!W5:W17", "categories": f"{BO_T}!V{F0}:V17", "width": 11.5, "height": 7, "colors": [VIO], "legend": False, "plot_hidden": True}]}
+            "charts": [{"type": "line", "anchor": f"K{z + 4}", "data": f"{BO_T}!W5:W17", "categories": f"{BO_T}!V{F0}:V17", "width": 10.6, "height": 7, "colors": [VIO], "legend": False, "plot_hidden": True}]}
 
 
 def yv_tab(data):
@@ -300,8 +300,8 @@ def yv_tab(data):
     return {"name": YV_T, "columns": [], "hide_gridlines": True, "tab_color": CHAR, "grid_rows": 40, "grid_cols": 41, "column_widths": dict({"A": 2.5, "B": 14, "AH": 8, "AI": 8, "AJ": 13, "AK": 11, "AL": 10, "AM": 2.5, "AN": 3, "AO": 3}, **{c: 4.2 for c in dc}), "hidden_columns": ["AN", "AO"], "section_bars": [title("B2:AL2", "YEAR VIEW"), sub("B20:R20", "TRAINING DAYS EACH MONTH", "left", VIO_L), sub("T20:AL20", "TOTAL LIFTED EACH MONTH", "left", LIME_L)], "formulas": f, "row_heights": dict({"5": 32}, **{str(r): 24 for r in range(6, 19)}),
             "conditional_formats": [cf("C3", 'AND($C$3<>"",OR(N($C$3)<1901,N($C$3)>2200))', WARN), cf(g, 'C6="L"', "B9ABF3"), cf(g, 'C6="C"', LIME), cf(g, 'C6="B"', "8F79E8"), cf(g, "$AN6+C$5-1>$AO6", "D5D8DF"), cf(g, "$AN6+C$5-1=$AN$4", "FBD9A5")],
             "fills": [{"range": "B5:AG5", "color": CHAR}, {"range": "AH5:AL5", "color": VIO}, {"range": "B6:B17", "color": GREY}, {"range": g, "color": CALC}, {"range": "AH6:AL17", "color": CALC}, {"range": "B18:AL18", "color": LIME_L}], "borders": [{"range": "C3", "color": BORDER}, {"range": "B5:AL17", "color": WHITE}, {"range": "AH5:AL18", "color": BORDER}],
-            "text_styles": [bold("B3", 10), bold("C3", 9, VIO, "center"), note("F3", 9), head("B5:AL5", 8), bold("B6:B18", 10), {"range": g, "align": "center", "size": 8, "bold": True}, {"range": "AH6:AL17", "align": "center"}, bold("AH18:AL18", 10, None, "center")],
-            "charts": [{"type": "bar", "anchor": "B21", "data": f"{YV_T}!AH5:AH17", "categories": f"{YV_T}!B6:B17", "width": 14, "height": 7.5, "colors": [VIO], "legend": False}, {"type": "bar", "anchor": "T21", "data": f"{YV_T}!AJ5:AJ17", "categories": f"{YV_T}!B6:B17", "width": 17, "height": 7.5, "colors": [LIME], "legend": False}]}
+            "text_styles": [bold("B3", 10), bold("C3", 8, VIO, "center"), note("F3", 9), head("B5:AL5", 8), bold("B6:B18", 10), {"range": g, "align": "center", "size": 8, "bold": True}, {"range": "AH6:AL17", "align": "center"}, bold("AH18:AL18", 10, None, "center")],
+            "charts": [{"type": "bar", "anchor": "B21", "data": f"{YV_T}!AH5:AH17", "categories": f"{YV_T}!B6:B17", "width": 16, "height": 7.5, "colors": [VIO], "legend": False}, {"type": "bar", "anchor": "T21", "data": f"{YV_T}!AJ5:AJ17", "categories": f"{YV_T}!B6:B17", "width": 21, "height": 7.5, "colors": [LIME], "legend": False}]}
 
 
 def dash_tab(data):
@@ -309,28 +309,31 @@ def dash_tab(data):
     wk = lambda c: f"{PR}!{c}{z}"
     f = [cell("B3", f'=IF({V["NAME"]}="","Hello! ","Hello, "&{V["NAME"]}&"! ")&TEXT({V["TD"]},"dddd, mmmm d, yyyy")'),
          cell("R4", f"=COUNT({pl('W')})"), cell("R5", f'=COUNTIF(F17:F24,"{TICK}")'), cell("R6", f"=IF({PR}!S{z}>0,{PR}!S{z},{PR}!S{z - 1})"), cell("R7", f"={V['DAYS']}-{wk('C')}")]
-    ks = [kpi("B5", "TODAY", f'=IF({V["TODAY"]}="","Rest day",{V["TODAY"]})', None, VIO), kpi("D5", "TRAINING DAYS THIS WEEK", f'={wk("C")}&" of "&{V["DAYS"]}', None, CHAR), kpi("F5", "WEEKS IN A ROW", f'=IF(R6>={NK},"{NK}+",R6)', "0", LIME), kpi("H5", "NEW BESTS THIS MONTH", f'=COUNTIFS({lg("J")},"New best",{lg("S")},">="&DATE({V["YR"]},MONTH({V["TD"]}),1),{lg("S")},"<="&{V["TD"]})', "0", VIO),
-          kpi("B9", "SETS THIS WEEK", f"={wk('D')}", "0", CHAR), kpi("D9", "TOTAL LIFTED THIS WEEK", f'=TEXT({wk("E")},"#,##0")&" "&{V["UNIT"]}', None, LIME), kpi("F9", "CARDIO THIS WEEK", f'={wk("F")}&IF({V["CARD"]}>0," of "&{V["CARD"]},"")&" min"', None, VIO), kpi("H9", "WEIGHT NOW", f'=IF({BO}!M{F0}="","-",{BO}!M{F0}&" "&{V["UNIT"]})', None, CHAR)]
+    ks = [kpi("B5", "TODAY", f'=IF({V["TODAY"]}="","Rest day",{V["TODAY"]})', None, VIO), kpi("D5", "TRAINING DAYS THIS WEEK", f'={wk("C")}&" of "&{V["DAYS"]}', None, CHAR), kpi("F5", "WEEKS IN A ROW", f'=IF(R6>={NK},"{NK}+",R6)', "0", LIME), kpi("H5", "NEW BESTS THIS MONTH", f'=COUNTIFS({lg("J")},"New best",{lg("S")},">="&DATE({V["YR"]},MONTH({V["TD"]}),1),{lg("S")},"<="&{V["TD"]})', "0", VIO, w=3),
+          kpi("B9", "SETS THIS WEEK", f"={wk('D')}", "0", CHAR), kpi("D9", "TOTAL LIFTED THIS WEEK", f'=TEXT({wk("E")},"#,##0")&" "&{V["UNIT"]}', None, LIME), kpi("F9", "CARDIO THIS WEEK", f'={wk("F")}&IF({V["CARD"]}>0," of "&{V["CARD"]},"")&" min"', None, VIO), kpi("H9", "WEIGHT NOW", f'=IF({BO}!M{F0}="","-",{BO}!M{F0}&" "&{V["UNIT"]})', None, CHAR, w=3)]
     more = '(R7&IF(R7=1," more training day"," more training days")&" to reach your goal this week.")'
     f.append(cell("B13", f'=IF({V["TKEY"]}="",IF(R7>0,"Rest day. "&{more},"Rest day. You reached your goal this week!"),IF(R4=0,"Add exercises to "&{V["TODAY"]}&" on the Plan tab.",IF(R5=0,"Today is "&{V["TODAY"]}&": "&R4&IF(R4=1," exercise"," exercises")&". Let\'s go!",IF(R5<MIN(8,R4),R5&" of "&MIN(8,R4)&" exercises done. Keep going!","Workout done. Nice work!"))))'))
     put(f, 16, "BCDEF", ["Exercise", "Sets x reps", "Last time", "Try next", "Done"])
     for k in range(8):
         r = 17 + k
         i = lambda c: f"INDEX({pl(c)},$R{r})"
-        f += [cell(f"R{r}", f"=IF($R$4<{k + 1},0,SMALL({pl('W')},{k + 1}))"), cell(f"B{r}", f'=IF($R{r}=0,"",{i("C")})'), cell(f"C{r}", f'=IF($R{r}=0,"",{i("G")}&" x "&{i("H")})'), cell(f"D{r}", f'=IF($R{r}=0,"",{i("I")})'), cell(f"E{r}", f'=IF($R{r}=0,"",{i("J")})'), cell(f"F{r}", f'=IF($R{r}=0,"",{i("K")})')]
+        f += [cell(f"R{r}", f"=IF($R$4<{k + 1},0,SMALL({pl('W')},{k + 1}))"), cell(f"B{r}", f'=IF($R{r}=0,"",{i("C")})'), cell(f"C{r}", f'=IF($R{r}=0,"",IF({i("G")}="","-",{i("G")}&" x "&{i("H")}))'), cell(f"D{r}", f'=IF($R{r}=0,"",{i("I")})'), cell(f"E{r}", f'=IF($R{r}=0,"",{i("J")})'), cell(f"F{r}", f'=IF($R{r}=0,"",{i("K")})')]
     put(f, 16, "HIJ", ["Date", "Exercise", "Lifted"])
     for k in range(8):
         r = 17 + k
         x = f"$S{r}"
         i = lambda c: f"INDEX({lg(c)},{x})"
         f += [cell(f"S{r}", f"=IF(COUNT({lg('AA')})<{k + 1},0,MOD(LARGE({lg('AA')},{k + 1}),1000))"), cell(f"H{r}", f'=IF({x}=0,"",{i("S")})', "mmm d"), cell(f"I{r}", f'=IF({x}=0,"",{i("C")})'), cell(f"J{r}", f'=IF({x}=0,"",IF(N({i("D")})>0,{i("D")}&" x "&{i("F")},{i("F")}&" reps"))')]
+    f.append(cell("T16", "Training days"))
+    for k in range(12):
+        f += [cell(f"T{17 + k}", f"={PR}!C{z - 11 + k}", "0"), cell(f"U{17 + k}", f"={PR}!T{z - 11 + k}")]
     y = 26
-    return {"name": DASH_T, "columns": [], "hide_gridlines": True, "tab_color": VIO, "grid_rows": y + 19, "grid_cols": 20, "column_widths": {"A": 2.5, "B": 28, "C": 13, "D": 16, "E": 16, "F": 14, "G": 14, "H": 13, "I": 28, "J": 15, "K": 2.5, "R": 5, "S": 5}, "hidden_columns": ["R", "S"],
-            "section_bars": [title("B2:J2", "MY TRAINING"), sub("B15:F15", "TODAY'S WORKOUT", "left", LIME_L), sub("H15:J15", "LATEST NEW BESTS", "left", VIO_L), sub(f"B{y}:F{y}", "TRAINING DAYS A WEEK", "left", VIO_L), sub(f"H{y}:J{y}", "SETS BY MUSCLE THIS WEEK", "left", LIME_L)], "kpi_cards": ks, "formulas": f,
+    return {"name": DASH_T, "columns": [], "hide_gridlines": True, "tab_color": VIO, "grid_rows": y + 19, "grid_cols": 21, "column_widths": {"A": 2.5, "B": 28, "C": 13, "D": 16, "E": 16, "F": 14, "G": 14, "H": 13, "I": 28, "J": 15, "K": 2.5, "R": 5, "S": 5, "T": 5, "U": 5}, "hidden_columns": ["R", "S", "T", "U"],
+            "section_bars": [title("B2:J2", "MY TRAINING"), sub("B15:F15", "TODAY'S WORKOUT", "left", LIME_L), sub("H15:J15", "LATEST NEW BESTS", "left", VIO_L), sub(f"B{y}:F{y}", "TRAINING DAYS, LAST 12 WEEKS", "left", VIO_L), sub(f"H{y}:J{y}", "SETS BY MUSCLE THIS WEEK", "left", LIME_L)], "kpi_cards": ks, "formulas": f,
             "conditional_formats": [cf("B13:J13", 'OR(LEFT($B$13,12)="Workout done",ISNUMBER(SEARCH("reached your goal",$B$13)))', GOOD), cf("B13:J13", 'LEFT($B$13,3)="Add"', WARN), cf("B13:J13", '$B$13<>""', VIO_L), cf("B17:F24", f'$F17="{TICK}"', GOOD)],
             "fills": [{"range": "B16:F16", "color": CHAR}, {"range": "H16:J16", "color": VIO}, {"range": "B17:F24", "color": CALC}, {"range": "H17:J24", "color": CALC}], "borders": [card_border(k) for k in ks] + [{"range": "B16:F24", "color": BORDER}, {"range": "H16:J24", "color": BORDER}],
             "text_styles": [note("B3", 12), bold("B13", 12), head("B16:F16"), head("H16:J16"), bold("B17:B24", 11), {"range": "C17:D24", "align": "center"}, bold("E17:E24", 11, VIO, "center"), bold("F17:F24", 12, None, "center"), {"range": "H17:H24", "align": "center"}, bold("I17:I24", 10), bold("J17:J24", 10, VIO, "center")],
-            "charts": [{"type": "bar", "anchor": f"B{y + 1}", "data": f"{PR_T}!C{PW - 1}:C{z}", "categories": f"{PR_T}!T{PW}:T{z}", "width": 17, "height": 8, "colors": [VIO], "legend": False, "plot_hidden": True}, {"type": "barh", "anchor": f"H{y + 1}", "data": f"{PR_T}!C{PM - 1}:C{PM + NM - 1}", "categories": f"{PR_T}!B{PM}:B{PM + NM - 1}", "width": 11.5, "height": 8, "colors": [LIME], "legend": False}]}
+            "charts": [{"type": "bar", "anchor": f"B{y + 1}", "data": f"{DASH_T}!T16:T28", "categories": f"{DASH_T}!U17:U28", "width": 17, "height": 8, "colors": [VIO], "legend": False, "plot_hidden": True}, {"type": "barh", "anchor": f"H{y + 1}", "data": f"{PR_T}!C{PM - 1}:C{PM + NM - 1}", "categories": f"{PR_T}!B{PM}:B{PM + NM - 1}", "width": 10.5, "height": 8, "colors": [LIME], "legend": False}]}
 
 
 def build_spec(data=None):
