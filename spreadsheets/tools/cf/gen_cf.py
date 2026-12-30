@@ -175,8 +175,9 @@ def pk_tab(data):
     put(f, K0 - 1, "HIJK", ["Group", "Things", "Still to pack", "How far"])
     for k, c in enumerate(CATS + ["Everything else"]):
         r = K0 + k
-        cnt = (lambda x: f'SUMIFS({K(x)},{K("B")},H{r})') if k < 6 else (lambda x: f"SUM({K(x)})-SUMPRODUCT(SUMIFS({K(x)},{K('B')},H{K0}:H{K0 + 5}))")
-        f += [cell(f"H{r}", c), cell(f"I{r}", f"={cnt('S')}", "0"), cell(f"J{r}", f"=I{r}-({cnt('T')})", "0"), cell(f"K{r}", f'=IF(I{r}=0,"",{bar10(f"(I{r}-J{r})/I{r}")})')]
+        cnt = lambda x: f'SUMIFS({K(x)},{K("B")},H{r})'
+        n, left = (cnt("S"), f"I{r}-{cnt('T')}") if k < 6 else (f"SUM({K('S')})-SUM(I{K0}:I{r - 1})", f"SUM({K('S')})-SUM({K('T')})-SUM(J{K0}:J{r - 1})")
+        f += [cell(f"H{r}", c), cell(f"I{r}", f"={n}", "0"), cell(f"J{r}", f"={left}", "0"), cell(f"K{r}", f'=IF(I{r}=0,"",{bar10(f"(I{r}-J{r})/I{r}")})')]
     s = f"F{K0}:F{KZ}"
     return {"name": PK_T, "columns": [], "hide_gridlines": True, "tab_color": FOR, "grid_rows": KZ + 1, "grid_cols": 20, "freeze": f"A{K0}", "column_widths": {"A": 2.5, "B": 15, "C": 34, "D": 12, "E": 18, "F": 14, "G": 3, "H": 18, "I": 11, "J": 14, "K": 18, "L": 2.5, "S": 3, "T": 3}, "hidden_columns": ["S", "T"], "section_bars": [title("B2:K2", "PACKING LIST")], "formulas": f,
             "conditional_formats": [cf("B5:D5", "AND($S$5>0,$S$6=$S$5)", GOOD), cf("B5:D5", '$B$5<>""', SKY), eq(s, "Packed", GOOD), eq(s, "To pack", SKY_L), bad_input(f"D{K0}:D{KZ}")], "fills": [{"range": f"B{K0 - 1}:E{K0 - 1}", "color": FOR}, {"range": f"F{K0 - 1}", "color": TER}, {"range": f"F{K0}:F{KZ}", "color": CALC}, {"range": f"H{K0 - 1}:K{K0 - 1}", "color": TER}, {"range": f"H{K0}:K{K0 + 6}", "color": CALC}], "borders": [{"range": f"B{K0 - 1}:F{KZ}", "color": BORDER}, {"range": f"H{K0 - 1}:K{K0 + 6}", "color": BORDER}],

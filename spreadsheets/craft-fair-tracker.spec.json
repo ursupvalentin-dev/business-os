@@ -40358,7 +40358,7 @@
     },
     {
      "cell": "J8",
-     "formula": "=I8-(SUMIFS(T8:T67,B8:B67,H8))",
+     "formula": "=I8-SUMIFS(T8:T67,B8:B67,H8)",
      "number_format": "0"
     },
     {
@@ -40376,7 +40376,7 @@
     },
     {
      "cell": "J9",
-     "formula": "=I9-(SUMIFS(T8:T67,B8:B67,H9))",
+     "formula": "=I9-SUMIFS(T8:T67,B8:B67,H9)",
      "number_format": "0"
     },
     {
@@ -40394,7 +40394,7 @@
     },
     {
      "cell": "J10",
-     "formula": "=I10-(SUMIFS(T8:T67,B8:B67,H10))",
+     "formula": "=I10-SUMIFS(T8:T67,B8:B67,H10)",
      "number_format": "0"
     },
     {
@@ -40412,7 +40412,7 @@
     },
     {
      "cell": "J11",
-     "formula": "=I11-(SUMIFS(T8:T67,B8:B67,H11))",
+     "formula": "=I11-SUMIFS(T8:T67,B8:B67,H11)",
      "number_format": "0"
     },
     {
@@ -40430,7 +40430,7 @@
     },
     {
      "cell": "J12",
-     "formula": "=I12-(SUMIFS(T8:T67,B8:B67,H12))",
+     "formula": "=I12-SUMIFS(T8:T67,B8:B67,H12)",
      "number_format": "0"
     },
     {
@@ -40448,7 +40448,7 @@
     },
     {
      "cell": "J13",
-     "formula": "=I13-(SUMIFS(T8:T67,B8:B67,H13))",
+     "formula": "=I13-SUMIFS(T8:T67,B8:B67,H13)",
      "number_format": "0"
     },
     {
@@ -40461,12 +40461,12 @@
     },
     {
      "cell": "I14",
-     "formula": "=SUM(S8:S67)-SUMPRODUCT(SUMIFS(S8:S67,B8:B67,H8:H13))",
+     "formula": "=SUM(S8:S67)-SUM(I8:I13)",
      "number_format": "0"
     },
     {
      "cell": "J14",
-     "formula": "=I14-(SUM(T8:T67)-SUMPRODUCT(SUMIFS(T8:T67,B8:B67,H8:H13)))",
+     "formula": "=SUM(S8:S67)-SUM(T8:T67)-SUM(J8:J13)",
      "number_format": "0"
     },
     {
