@@ -16,6 +16,8 @@ lo, go, fo = L(W + "/r/s.xlsx", data_only=True), L(gx, data_only=True), L(W + "/
 def n(v):
     if v is None:
         return ""
+    if type(v).__name__ == "time":
+        return (v.hour * 3600 + v.minute * 60 + v.second + v.microsecond / 1e6) / 86400
     if isinstance(v, datetime):
         return (v - datetime(1899, 12, 30)).total_seconds() / 86400
     return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else v

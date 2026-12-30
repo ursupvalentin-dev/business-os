@@ -1,4 +1,6 @@
 def norm(v):
+    if type(v).__name__ == "time":
+        return (v.hour * 3600 + v.minute * 60 + v.second + v.microsecond / 1e6) / 86400
     if isinstance(v, datetime):
         return v.date()
     if v is None:
