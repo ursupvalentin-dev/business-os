@@ -30,7 +30,7 @@ for ws in fo:
         a, b = n(lo[ws.title][x.coordinate].value), n(go[ws.title][x.coordinate].value)
         c += 1
         f += isinstance(x.value, str) and x.value.startswith("=")
-        e += isinstance(b, str) and b.startswith("#") and len(b) > 3
+        e += isinstance(b, str) and b.startswith(("#N/A", "#REF!", "#VALUE!", "#NAME?", "#DIV/0!", "#NUM!", "#NULL!", "#ERROR!", "#SPILL!"))
         if not (abs(a - b) < 1e-6 * max(1, abs(a)) if isinstance(a, float) and isinstance(b, float) else a == b):
             bad.append((ws.title, x.coordinate, a, b))
 ch = lambda w: {s.title: len(s._charts) for s in w if s._charts}
